@@ -108,6 +108,8 @@ class TestUtils:
             ("1a 46 df a3", False),
             ("1a 45 df a3 42 82", False),
             ("1a 45 df a3 42 82 00 00 00", False),
+            ("1a 45 df a3" + " 00" * 40, False),
+            ("1a 45 df a3 42 82 88 6d 61 74 72 6f 73 6b 61" + " 00" * 10, False),
         ],
     )
     def test_is_webm_signature(self, input_bytes, expected):
