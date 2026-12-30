@@ -56,6 +56,8 @@ class TestUtils:
             ((b"GIF87a", "401f7017f70000"), b"GIF87a", "ffffffffffff", None, True),
             ((b"GIF87a", "401f7017f70000"), b"GIF87a", "ffffffffff", None, ValueError),
             ((b" \t\n\rGIF87a",), b"GIF87a", "ffffffffffff", WHITESPACE_BYTES, True),
+            ((b"        ",), b"GIF87a", "ffffffffffff", WHITESPACE_BYTES, False),
+            ((b"    GIF",), b"GIF87a", "ffffffffffff", WHITESPACE_BYTES, False),
             ((b"GIF",), b"GIF87a", "ffffffffffff", None, False),
             (("ffffffffffff",), b"GIF87a", "ffffffffffff", None, False),
         ],

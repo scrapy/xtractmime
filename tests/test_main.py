@@ -72,6 +72,8 @@ class TestMain:
             (b"", (b"text/html; charset=utf-8",), True, False, None, None, b"text/html"),
             (b"", (b"text/htmlpdfthing",), True, False, None, None, b"text/htmlpdfthing"),
             (b"", None, True, False, None, None, b"text/plain"),
+            (b"    ", None, True, False, None, None, b"text/plain"),
+            (b"    <h", None, True, False, None, None, b"text/plain"),
             (
                 b"test",
                 None,

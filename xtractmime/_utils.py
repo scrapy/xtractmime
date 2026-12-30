@@ -56,14 +56,14 @@ def is_match_mime_pattern(
     if pattern_size != mask_size:
         raise ValueError("pattern's length should match mask's length")
 
-    if input_size < pattern_size:
-        return False
-
     input_index, pattern_index = 0, 0
 
     if lstrip:
         while input_index < input_size and input_bytes[input_index : input_index + 1] in lstrip:
             input_index += 1
+
+    if input_size - input_index < pattern_size:
+        return False
 
     while pattern_index < pattern_size:
         masked_byte = bytes([input_bytes[input_index] & pattern_mask[pattern_index]])
